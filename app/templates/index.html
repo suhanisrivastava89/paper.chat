@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h1 class="logo">📄 paper.chat</h1>
+        <p class="logo-sub">Chat with your documents</p>
+    </div>
+
+    <!-- Active document banner -->
+    <div class="active-doc" id="activeDoc" style="display:none;">
+        <div class="active-doc-label">📌 Loaded</div>
+        <div class="active-doc-name" id="activeDocName"></div>
+        <button class="btn btn-danger btn-sm" id="btnClear" onclick="clearDocument()">🗑️ Clear document</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Upload Document -->
+    <div class="sidebar-section">
+        <h2 class="section-title">📤 Upload Document</h2>
+        <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv" hidden>
+            <div class="upload-zone-content" onclick="document.getElementById('fileInput').click()">
+                <span class="upload-icon">📎</span>
+                <span class="upload-text">Click or drag a file here</span>
+            </div>
+        </div>
+        <div class="file-selected" id="fileSelected" style="display:none;">
+            <span id="fileName"></span>
+            <button class="btn btn-primary btn-sm" id="btnEmbed" onclick="uploadFile()">Embed & Load →</button>
+        </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- ArXiv Search -->
+    <div class="sidebar-section">
+        <h2 class="section-title">🔬 Search ArXiv</h2>
+        <div class="search-box">
+            <input type="text" id="arxivInput" placeholder="e.g. attention is all you need" onkeydown="if(event.key==='Enter')searchArxiv()">
+            <button class="btn btn-primary btn-sm" onclick="searchArxiv()">Search</button>
+        </div>
+        <div id="arxivResults" class="arxiv-results"></div>
+    </div>
+</aside>
+
+<!-- ── Main Content ───────────────────────────────────────────────────── -->
+<main class="main-content" id="mainContent">
+
+    <!-- Landing screen -->
+    <div class="landing" id="landing">
+        <div class="landing-hero">
+            <h1 class="landing-title">📄 paper.chat</h1>
+            <p class="landing-subtitle">Chat with any document</p>
+        </div>
+        <div class="landing-cards">
+            <div class="card">
+                <span class="card-icon">📤</span>
+                <h3>Upload a Document</h3>
+                <p>Drag and drop a PDF, TXT, MD, or CSV file from the sidebar</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🔬</span>
+                <h3>Search ArXiv</h3>
+                <p>Search millions of research papers by topic or title</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat screen -->
+    <div class="chat-container" id="chatContainer" style="display:none;">
+        <div class="chat-header">
+            <h2 id="chatTitle">💬 Document</h2>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-bar">
+            <input type="text" id="chatInput" placeholder="Ask anything about this document..." onkeydown="if(event.key==='Enter')sendMessage()">
+            <button class="btn btn-send" id="btnSend" onclick="sendMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </button>
+        </div>
+    </div>
+</main>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display:none;">
+    <div class="spinner"></div>
+    <p class="loading-text" id="loadingText">Processing...</p>
+</div>
+
+{% endblock %}
